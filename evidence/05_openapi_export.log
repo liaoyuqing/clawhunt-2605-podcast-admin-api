@@ -1,0 +1,16 @@
+==================================================================
+export openapi.json
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\Clawhunt\delivery\work\2605\_local\export_openapi.py
+exit code: 0
+------------------------------------------------------------------
+/healthz  GET
+/api/admin/podcast/episodes  GET,POST
+/api/admin/podcast/episodes/{episode_id}  DELETE,GET,PATCH
+/api/admin/podcast/episodes/{episode_id}/chapters  PUT
+/api/admin/podcast/episodes/{episode_id}/guests  PUT
+/api/admin/podcast/episodes/{episode_id}/related-items  PUT
+paths: 6
+operations: 9
+openapi: 3.1.0
+bytes: 44624
+

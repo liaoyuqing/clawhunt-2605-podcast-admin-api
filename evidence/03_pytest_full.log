@@ -1,0 +1,174 @@
+==================================================================
+full pytest suite (-v -s)
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m pytest -v -s
+exit code: 0
+------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'Faker': '40.69.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt\delivery\work\2605\repo
+configfile: pytest.ini
+testpaths: tests
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 103 items
+
+tests/test_audit_trail.py::test_create_writes_one_row 
+[db] PostgreSQL 16.16
+[db] pgvector extension: absent
+[db] alembic revision: 69f004843998
+[db] page size under test: 20
+PASSED
+tests/test_audit_trail.py::test_each_changed_field_gets_its_own_row PASSED
+tests/test_audit_trail.py::test_noop_update_writes_nothing PASSED
+tests/test_audit_trail.py::test_status_change_is_audited_with_old_and_new PASSED
+tests/test_audit_trail.py::test_delete_is_audited PASSED
+tests/test_audit_trail.py::test_chapter_and_guest_replacement_is_audited PASSED
+tests/test_audit_trail.py::test_audit_rows_are_scoped_per_org PASSED
+tests/test_chapters_guests_related.py::test_replace_chapters_assigns_positions_and_order PASS chapters replace: 3 chapters, positions 1..3
+PASSED
+tests/test_chapters_guests_related.py::test_replace_chapters_removes_the_previous_list PASSED
+tests/test_chapters_guests_related.py::test_overlapping_chapters_are_rejected_and_nothing_changes PASSED
+tests/test_chapters_guests_related.py::test_chapter_range_and_duration_boundaries PASSED
+tests/test_chapters_guests_related.py::test_too_many_chapters_are_rejected PASSED
+tests/test_chapters_guests_related.py::test_blank_chapter_title_is_rejected PASSED
+tests/test_chapters_guests_related.py::test_replace_guests PASSED
+tests/test_chapters_guests_related.py::test_replace_related_items PASSED
+tests/test_chapters_guests_related.py::test_related_item_shape_validation PASSED
+tests/test_chapters_guests_related.py::test_published_episode_locks_chapters_and_guests_but_not_related_items PASSED
+tests/test_chapters_guests_related.py::test_detail_exposes_chapters_guests_and_related_items PASSED
+tests/test_crud_filters.py::test_page_size_is_fixed_at_20 PASS pagination: page1=20 page2=5 page3=0 total=25 pages=2
+PASSED
+tests/test_crud_filters.py::test_page_size_query_parameter_is_ignored PASSED
+tests/test_crud_filters.py::test_page_zero_is_rejected PASSED
+tests/test_crud_filters.py::test_filters_by_column_stage_owner_status PASSED
+tests/test_crud_filters.py::test_keyword_matches_title_and_summary_and_escapes_wildcards PASS keyword filter: title/summary hit + escaped % wildcard
+PASSED
+tests/test_crud_filters.py::test_publish_range_filter PASSED
+tests/test_crud_filters.py::test_list_is_ordered_by_most_recently_updated PASSED
+tests/test_crud_filters.py::test_create_rejects_foreign_org_and_published_status PASSED
+tests/test_crud_filters.py::test_editor_can_create_a_episode_already_in_staff_review PASSED
+tests/test_crud_filters.py::test_create_returns_location_header PASSED
+tests/test_crud_filters.py::test_soft_delete_draft_then_404_and_list_exclusion PASSED
+tests/test_crud_filters.py::test_get_detail_returns_the_created_values PASSED
+tests/test_crud_filters.py::test_unknown_id_is_404_and_bad_uuid_is_422 PASSED
+tests/test_detail_aggregates.py::test_no_authorization_rows_reports_missing PASSED
+tests/test_detail_aggregates.py::test_all_granted_is_cleared PASSED
+tests/test_detail_aggregates.py::test_pending_or_expired_makes_it_incomplete PASS authorization summary: granted=1 pending=1 expired=1 -> incomplete
+PASSED
+tests/test_detail_aggregates.py::test_rejected_counts_as_incomplete PASSED
+tests/test_detail_aggregates.py::test_open_red_flag_count_ignores_closed_and_amber PASS open red flags: 2 of 4 flags counted (closed red + amber open excluded)
+PASSED
+tests/test_detail_aggregates.py::test_aggregates_are_per_episode PASSED
+tests/test_detail_aggregates.py::test_list_items_carry_the_open_red_flag_count PASSED
+tests/test_detail_aggregates.py::test_detail_requires_auth_but_aggregates_are_read_only PASSED
+tests/test_org_isolation.py::test_cross_org_access_returns_404[GET-root] PASS cross-org GET /{id} control=200 foreign=404
+PASSED
+tests/test_org_isolation.py::test_cross_org_access_returns_404[PATCH-root] PASS cross-org PATCH /{id} control=200 foreign=404
+PASSED
+tests/test_org_isolation.py::test_cross_org_access_returns_404[DELETE-root] PASS cross-org DELETE /{id} control=200 foreign=404
+PASSED
+tests/test_org_isolation.py::test_cross_org_access_returns_404[PUT/chapters] PASS cross-org PUT /chapters control=200 foreign=404
+PASSED
+tests/test_org_isolation.py::test_cross_org_access_returns_404[PUT/guests] PASS cross-org PUT /guests control=200 foreign=404
+PASSED
+tests/test_org_isolation.py::test_cross_org_access_returns_404[PUT/related-items] PASS cross-org PUT /related-items control=200 foreign=404
+PASSED
+tests/test_org_isolation.py::test_cross_org_list_is_empty PASSED
+tests/test_org_isolation.py::test_unknown_episode_id_is_404_not_403 PASSED
+tests/test_org_isolation.py::test_soft_deleted_episode_is_404_for_its_own_org PASSED
+tests/test_permission_matrix.py::test_matrix_document_is_complete PASS matrix doc: 32 rows = 8 endpoints x 4 callers, no gaps, no duplicates
+PASSED
+tests/test_permission_matrix.py::test_action_table_matches_code PASS action table: 10 actions agree with app/permissions.py
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:GET:collection] PASS [podcast_viewer] GET /api/admin/podcast/episodes -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:POST:collection] PASS [podcast_viewer] POST /api/admin/podcast/episodes -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:GET:{id}] PASS [podcast_viewer] GET /api/admin/podcast/episodes/171895c4-6bbc-4914-a137-3c0616c20182 -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:PATCH:{id}] PASS [podcast_viewer] PATCH /api/admin/podcast/episodes/c5148e86-8214-4672-be69-8d346541667f -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:DELETE:{id}] PASS [podcast_viewer] DELETE /api/admin/podcast/episodes/e268c444-7403-4a2d-8a31-ee31e5fb70b2 -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:PUT:{id}/chapters] PASS [podcast_viewer] PUT /api/admin/podcast/episodes/606f538b-6b3d-47fa-b37d-0e5545fcba7e/chapters -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:PUT:{id}/guests] PASS [podcast_viewer] PUT /api/admin/podcast/episodes/cdc6f143-77f3-40db-9877-cb05b7e0b343/guests -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_viewer:PUT:{id}/related-items] PASS [podcast_viewer] PUT /api/admin/podcast/episodes/8d40a747-a372-49b5-9157-e5472abd8df7/related-items -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:GET:collection] PASS [podcast_editor] GET /api/admin/podcast/episodes -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:POST:collection] PASS [podcast_editor] POST /api/admin/podcast/episodes -> 201 (expected 201)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:GET:{id}] PASS [podcast_editor] GET /api/admin/podcast/episodes/01bddcde-ee8b-42a6-b028-a38badcfcca4 -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:PATCH:{id}] PASS [podcast_editor] PATCH /api/admin/podcast/episodes/74b82cdc-7b06-4e72-9fc6-f00e76fb3b1a -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:DELETE:{id}] PASS [podcast_editor] DELETE /api/admin/podcast/episodes/ffc0b47a-cd97-4e16-8122-4f0267d46707 -> 204 (expected 204)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:PUT:{id}/chapters] PASS [podcast_editor] PUT /api/admin/podcast/episodes/a0d43c63-be0e-4d4c-9146-80263872f7b1/chapters -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:PUT:{id}/guests] PASS [podcast_editor] PUT /api/admin/podcast/episodes/d3c9928b-797b-4f76-8d02-eb467cfe8c31/guests -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_editor:PUT:{id}/related-items] PASS [podcast_editor] PUT /api/admin/podcast/episodes/d74ddaa1-1b64-4ce6-b38f-932c1d0ab8e4/related-items -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:GET:collection] PASS [podcast_admin] GET /api/admin/podcast/episodes -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:POST:collection] PASS [podcast_admin] POST /api/admin/podcast/episodes -> 201 (expected 201)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:GET:{id}] PASS [podcast_admin] GET /api/admin/podcast/episodes/0058f2e7-c064-40c2-947c-158c68b586af -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:PATCH:{id}] PASS [podcast_admin] PATCH /api/admin/podcast/episodes/9a8babbb-6cfa-4f3c-8c51-6b1558871575 -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:DELETE:{id}] PASS [podcast_admin] DELETE /api/admin/podcast/episodes/a94d8ebb-a208-44fb-b55e-b466e469cb83 -> 204 (expected 204)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:PUT:{id}/chapters] PASS [podcast_admin] PUT /api/admin/podcast/episodes/24ae6f1e-cf3d-448c-82ae-cb3ce44ef099/chapters -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:PUT:{id}/guests] PASS [podcast_admin] PUT /api/admin/podcast/episodes/2fa4e6db-2131-48f9-8e62-4f53caf80db3/guests -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[podcast_admin:PUT:{id}/related-items] PASS [podcast_admin] PUT /api/admin/podcast/episodes/bd555ef6-3e2c-4385-befe-506fd0905df5/related-items -> 200 (expected 200)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:GET:collection] PASS [none] GET /api/admin/podcast/episodes -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:POST:collection] PASS [none] POST /api/admin/podcast/episodes -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:GET:{id}] PASS [none] GET /api/admin/podcast/episodes/39eecfdb-a422-465a-b67e-54bbe72d45e1 -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:PATCH:{id}] PASS [none] PATCH /api/admin/podcast/episodes/529fcf4c-ff96-452d-8475-fc25ec930c90 -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:DELETE:{id}] PASS [none] DELETE /api/admin/podcast/episodes/749b240d-594b-471b-a500-c587d4a23853 -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:PUT:{id}/chapters] PASS [none] PUT /api/admin/podcast/episodes/c3ddbf37-46c2-4d6c-9d92-69914c42b985/chapters -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:PUT:{id}/guests] PASS [none] PUT /api/admin/podcast/episodes/2f244710-afff-444e-ad43-ce08c5f5119a/guests -> 403 (expected 403)
+PASSED
+tests/test_permission_matrix.py::test_matrix_cell[none:PUT:{id}/related-items] PASS [none] PUT /api/admin/podcast/episodes/9cf8605d-d030-4cad-b426-d1e9eaf65661/related-items -> 403 (expected 403)
+PASSED
+tests/test_published_state.py::test_publish_sets_published_at_and_reviewer PASSED
+tests/test_published_state.py::test_published_title_patch_returns_409 PASSED
+tests/test_published_state.py::test_published_editor_title_patch_returns_409_too PASSED
+tests/test_published_state.py::test_published_summary_patch_succeeds_and_writes_one_audit_row PASS published summary audit: field=summary old=上线时的摘要 new=发布后修订的摘要 actor=bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+PASSED
+tests/test_published_state.py::test_published_editor_summary_patch_also_audited_with_editor_identity PASSED
+tests/test_published_state.py::test_published_multi_field_patch_is_rejected_atomically PASSED
+tests/test_published_state.py::test_published_noop_summary_writes_no_audit_row PASSED
+tests/test_published_state.py::test_published_related_items_are_editable_and_audited PASSED
+tests/test_published_state.py::test_published_delete_returns_409 PASSED
+tests/test_published_state.py::test_staff_review_delete_returns_409 PASSED
+tests/test_published_state.py::test_editor_may_submit_but_not_publish PASSED
+tests/test_published_state.py::test_invalid_transition_returns_409 PASSED
+tests/test_published_state.py::test_take_down_then_edit_is_locked_until_republished PASSED
+tests/test_validation.py::test_missing_identity_headers_are_401 PASSED
+tests/test_validation.py::test_malformed_identity_uuid_is_401 PASSED
+tests/test_validation.py::test_authenticated_caller_without_podcast_role_is_403 PASSED
+tests/test_validation.py::test_error_envelope_is_uniform PASSED
+tests/test_validation.py::test_create_validation_bounds PASSED
+tests/test_validation.py::test_patch_validation_bounds PASSED
+tests/test_validation.py::test_list_query_validation PASSED
+tests/test_validation.py::test_health_endpoint_is_open PASSED
+
+======================= 103 passed in 205.88s (0:03:25) =======================
+

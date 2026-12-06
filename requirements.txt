@@ -1,0 +1,14 @@
+# Runtime
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+pydantic==2.10.4
+
+# Tests (the suite needs a real PostgreSQL 16 instance)
+pytest==8.4.2
+httpx==0.28.1
+
+# Note: no SQLite driver is listed on purpose. DATABASE_URL must be a
+# postgresql+psycopg:// DSN; app/config.py refuses anything else.

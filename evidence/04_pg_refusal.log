@@ -1,0 +1,72 @@
+==================================================================
+config refuses a non-PostgreSQL DSN
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -c from app.config import database_url; print(database_url())
+exit code: 1
+------------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "E:\AI接单\Clawhunt\delivery\work\2605\repo\app\config.py", line 39, in database_url
+    raise ConfigError(
+app.config.ConfigError: DATABASE_URL must be a PostgreSQL DSN (postgresql+psycopg://[redacted] refused backend: sqlite
+
+==================================================================
+the test session refuses the same DSN (no SQLite fallback)
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m pytest tests/test_validation.py -x -q
+exit code: 1
+------------------------------------------------------------------
+E
+=================================== ERRORS ====================================
+___________ ERROR at setup of test_missing_identity_headers_are_401 ___________
+
+fixturedef = <FixtureDef argname='postgres_16' scope='session' baseid='tests'>
+request = <SubRequest 'postgres_16' for <Function test_missing_identity_headers_are_401>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        if (
+            fixturedef.argname == "event_loop_policy"
+            and fixturedef.func.__module__ != __name__
+        ):
+            warnings.warn(
+                PytestDeprecationWarning(_EVENT_LOOP_POLICY_FIXTURE_DEPRECATION_WARNING),
+            )
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:934: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\conftest.py:38: in postgres_16
+    database_url()  # raises ConfigError when unset or when the backend is not PG
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def database_url() -> str:
+        """Return the PostgreSQL DSN, or raise ConfigError.
+    
+        The URL is never logged, echoed in a response or written to a file: the only
+        place a credential may live is the process environment.
+        """
+        raw = (os.environ.get("DATABASE_URL") or "").strip()
+        if not raw:
+            raise ConfigError(
+                "DATABASE_URL is not set. This service requires PostgreSQL 16; there is no fallback backend."
+            )
+        if not raw.startswith(PG_DSN_PREFIXES):
+            backend = raw.split(":", 1)[0]
+>           raise ConfigError(
+                "DATABASE_URL must be a PostgreSQL DSN (postgresql+psycopg://[redacted] refused backend: " + backend
+            )
+E           app.config.ConfigError: DATABASE_URL must be a PostgreSQL DSN (postgresql+psycopg://[redacted] refused backend: sqlite
+
+app\config.py:39: ConfigError
+=========================== short test summary info ===========================
+ERROR tests/test_validation.py::test_missing_identity_headers_are_401 - app.c...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 2.35s
+

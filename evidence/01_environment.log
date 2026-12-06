@@ -1,0 +1,47 @@
+==================================================================
+python version
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -V
+exit code: 0
+------------------------------------------------------------------
+Python 3.11.9
+
+
+==================================================================
+installed versions
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -c import fastapi, sqlalchemy, alembic, psycopg, pydantic, pytest, httpx
+for m in (fastapi, sqlalchemy, alembic, psycopg, pydantic, pytest, httpx):
+    print(m.__name__ + "==" + getattr(m, "__version__", "?"))
+exit code: 0
+------------------------------------------------------------------
+fastapi==0.115.6
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg==3.2.3
+pydantic==2.10.4
+pytest==8.4.2
+httpx==0.28.1
+
+
+==================================================================
+PostgreSQL 16 reachability check (skill script)
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe E:\AI接单\.dsh\skills\clawhunt-bidding\scripts\pg16-check.py
+exit code: 0
+------------------------------------------------------------------
+PG: PostgreSQL 16.16
+pgvector: 0.8.7
+RESULT: OK
+
+
+==================================================================
+server version + extensions
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -c import psycopg, os
+with psycopg.connect(os.environ["DATABASE_URL"].replace("postgresql+psycopg", "postgresql")) as conn:
+    print(conn.execute("select version()").fetchone()[0])
+    print("current_database: " + conn.execute("select current_database()").fetchone()[0])
+    print("pgvector: " + str(conn.execute("select extversion from pg_extension where extname = 'vector'").fetchone()))
+exit code: 0
+------------------------------------------------------------------
+PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.3.0 20230508 (Anolis OS 12.3.0-15), 64-bit
+current_database: clawhunt2605
+pgvector: None
+

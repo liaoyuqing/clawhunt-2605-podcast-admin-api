@@ -1,0 +1,46 @@
+==================================================================
+alembic upgrade head
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic upgrade head
+exit code: 0
+------------------------------------------------------------------
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+==================================================================
+alembic current
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic current
+exit code: 0
+------------------------------------------------------------------
+69f004843998 (head)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+==================================================================
+alembic history
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic history --verbose
+exit code: 0
+------------------------------------------------------------------
+Rev: 69f004843998 (head)
+Parent: <base>
+Path: E:\AI接单\Clawhunt\delivery\work\2605\repo\alembic\versions\20261206_69f004843998_initial_podcast_episode_schema.py
+
+    initial podcast episode schema
+    
+    Creates the seven tables of the podcast back office:
+    
+      podcast_episodes                    节目主表（软删除 + 状态机）
+      podcast_episode_chapters            章节（整体替换，position 唯一）
+      podcast_episode_guests              嘉宾
+      podcast_episode_related_items       相关推荐
+      podcast_episode_authorizations      授权状态（由授权模块写入，本单只汇总）
+      podcast_episode_flags               制作风险标记（open 标红数来源）
+      podcast_audit_logs                  审计日志（字段 / 旧值 / 新值 / 操作人）
+    
+    CHECK constraints mirror the Python enums, so a template, a manual SQL statement or
+    an old client cannot write a status the API does not know.
+    
+    Revision ID: 69f004843998
+    Revises:
+    Create Date: 2026-12-06 12:42:24.586512
+
